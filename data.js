@@ -1,4 +1,4 @@
-// Same content as data.json. Browsers block loading a JSON file when a page is opened
+// The extensions from the challenge. Browsers block loading a JSON file when a page is opened
 // by double-clicking it, so the data is a script instead.
 const extensions = [
   {

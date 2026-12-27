@@ -34,7 +34,7 @@ Download or clone the repository and open `index.html` in a browser. There is no
 - **Themes are only variables.** Each theme sets the same list of CSS custom properties, so almost no component needs its own dark styles. The first visit follows the computer's setting, and the choice is remembered after that.
 - **Cards are created once** from an HTML `<template>`. Filtering only hides and shows them.
 - **Keyboard focus is never lost.** When a card disappears, because it was removed or no longer matches the filter, focus moves to the next card and screen readers hear what changed.
-- **The data lives in `data.js`**, a copy of the challenge's `data.json`. Browsers block loading JSON when a page is opened straight from a folder, and this keeps that working.
+- **The data lives in `data.js`** instead of a JSON file. Browsers block loading JSON when a page is opened straight from a folder, and this keeps that working.
 
 Toggles and removed extensions reset when the page is reloaded.
 
