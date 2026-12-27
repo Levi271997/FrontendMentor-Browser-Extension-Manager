@@ -1,0 +1,396 @@
+/* ---------- Fonts ---------- */
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("./assets/fonts/static/NotoSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("./assets/fonts/static/NotoSans-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("./assets/fonts/static/NotoSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* ---------- Colours and themes ---------- */
+
+:root {
+  --neutral-900: #091540;
+  --neutral-800: #202535;
+  --neutral-700: #2f364b;
+  --neutral-600: #535868;
+  --neutral-300: #c6c6c6;
+  --neutral-200: #d6e2f5;
+  --neutral-100: #eeeeee;
+  --neutral-0: #fbfdfe;
+  --red-400: #f25c54;
+  --red-500: #de4840;
+  --red-700: #c7231a;
+
+  color-scheme: light;
+  --page: linear-gradient(180deg, #ebf2fc, #eef8f9);
+  --surface: var(--neutral-0);
+  --surface-border: var(--neutral-200);
+  --header-border: var(--neutral-200);
+  --header-shadow: 0 2px 3px #d9e5f4;
+  --card-shadow: 0 1px 5px 1px rgb(194 206 225 / 0.22), 0 2px 2px rgb(194 206 225 / 0.2);
+  --heading: var(--neutral-900);
+  --text: var(--neutral-600);
+  --accent: var(--red-700);
+  --on-accent: var(--neutral-0);
+  --control-border: var(--neutral-300);
+  --control-focus: var(--neutral-100);
+  --theme-button: var(--neutral-100);
+  --theme-button-hover: var(--neutral-300);
+  --filter: var(--neutral-0);
+  --filter-hover: var(--neutral-0);
+  --filter-hover-opacity: 0.7;
+  --filter-border: var(--neutral-200);
+  --filter-shadow: 0 1px 2px rgb(184 196 215 / 0.4);
+  --toggle-off: var(--neutral-300);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: linear-gradient(180deg, #040918, #091540);
+  --surface: var(--neutral-800);
+  --surface-border: var(--neutral-600);
+  --header-border: transparent;
+  --header-shadow: none;
+  --card-shadow: none;
+  --heading: var(--neutral-0);
+  --text: var(--neutral-300);
+  --accent: var(--red-400);
+  --on-accent: var(--neutral-900);
+  --control-border: var(--neutral-600);
+  --control-focus: var(--neutral-600);
+  --theme-button: var(--neutral-700);
+  --theme-button-hover: var(--neutral-600);
+  --filter: var(--neutral-700);
+  --filter-hover: var(--neutral-600);
+  --filter-hover-opacity: 1;
+  --filter-border: var(--neutral-600);
+  --filter-shadow: none;
+  --toggle-off: var(--neutral-600);
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+/* Keeps "hidden" working on elements that also set a display value */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  padding: 1.25rem 1rem 4rem;
+  background: var(--page);
+  color: var(--text);
+  font-family: "Noto Sans", sans-serif;
+  font-size: 1rem;
+  letter-spacing: -0.03125rem;
+  line-height: 1.4;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+/* One focus style for everything: a red ring with a small gap */
+:focus-visible {
+  outline: 2px solid var(--red-400);
+  outline-offset: 2px;
+}
+
+.header,
+main {
+  max-width: 73.125rem;
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+  padding: 0.4375rem 0.6875rem;
+  border: 1px solid var(--header-border);
+  border-radius: 0.625rem;
+  background: var(--surface) border-box;
+  box-shadow: var(--header-shadow);
+}
+
+.header__wordmark {
+  fill: var(--heading);
+}
+
+.theme-button {
+  display: grid;
+  width: 3.125rem;
+  height: 3.125rem;
+  place-items: center;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--theme-button);
+}
+
+.theme-button:hover,
+[data-theme="dark"] .theme-button:focus-visible {
+  background: var(--theme-button-hover);
+}
+
+.theme-button__sun,
+[data-theme="dark"] .theme-button__moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-button__sun {
+  display: block;
+}
+
+/* ---------- Title and filters ---------- */
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+h1 {
+  color: var(--heading);
+  font-size: 2.125rem;
+  letter-spacing: -0.0625rem;
+  line-height: 1;
+}
+
+.filters {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.filter {
+  padding: 0.5rem 1.1875rem;
+  border: 1px solid var(--filter-border);
+  border-radius: 999px;
+  background: var(--filter);
+  box-shadow: var(--filter-shadow);
+  color: var(--heading);
+  font-size: 1.25rem;
+  letter-spacing: -0.01875rem;
+  line-height: 1.75rem;
+}
+
+.filter:hover {
+  background: var(--filter-hover);
+  opacity: var(--filter-hover-opacity);
+}
+
+.filter:focus-visible {
+  background: var(--filter-hover);
+}
+
+.filter[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--accent) border-box;
+  box-shadow: none;
+  color: var(--on-accent);
+  font-weight: 500;
+}
+
+.filter[aria-pressed="true"]:hover {
+  background-color: var(--red-500);
+  opacity: 1;
+}
+
+/* ---------- Extension cards ---------- */
+
+.extensions {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: 1fr auto;
+  gap: 1rem;
+  min-height: 12.5rem;
+  padding: 1.1875rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+.card__name {
+  margin-bottom: 0.5rem;
+  color: var(--heading);
+  font-size: 1.25rem;
+  letter-spacing: -0.0125rem;
+  line-height: 1.2;
+}
+
+.card__actions {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.remove-button {
+  padding: 0.4375rem 0.9375rem;
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  background: none;
+  color: var(--heading);
+  font-weight: 500;
+  line-height: 1.375rem;
+}
+
+.remove-button:focus-visible {
+  background: var(--control-focus);
+}
+
+.remove-button:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.toggle {
+  width: 2.25rem;
+  height: 1.25rem;
+  margin: 0;
+  padding: 0.125rem;
+  border-radius: 999px;
+  background: var(--toggle-off);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.toggle::before {
+  content: "";
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--neutral-0);
+  transition: translate 0.15s;
+}
+
+.toggle:checked {
+  background: var(--accent);
+}
+
+.toggle:checked:hover {
+  background: var(--red-500);
+}
+
+.toggle:checked::before {
+  translate: 1rem;
+}
+
+.empty {
+  padding-block: 3rem;
+  text-align: center;
+}
+
+/* ---------- Very small phones ---------- */
+
+@media (max-width: 22.4375rem) {
+  .filters {
+    gap: 0.5rem;
+  }
+
+  .filter {
+    padding-inline: 0.9375rem;
+  }
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 43.75rem) {
+  body {
+    padding: 1.5rem 2rem 4rem;
+  }
+
+  .header {
+    padding: 0.6875rem 0.9375rem;
+    border-radius: 1.25rem;
+  }
+
+  .toolbar {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+
+  .extensions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 64rem) {
+  body {
+    padding-top: 2.5rem;
+  }
+
+  .header {
+    margin-bottom: 4rem;
+  }
+
+  .extensions {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle,
+  .toggle::before {
+    transition: none;
+  }
+}
